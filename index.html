@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة الليرة السورية - MTN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: #f0f0f0;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+        
+        .brand-info {
+            flex: 1;
+            text-align: right;
+        }
+        
+        .brand-name {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .brand-name i {
+            font-size: 28px;
+            color: #FFD100;
+        }
+        
+        .brand-name h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #FFD100;
+            text-shadow: 0 0 10px rgba(255, 209, 0, 0.3);
+        }
+        
+        .header h2 {
+            font-size: 18px;
+            font-weight: 500;
+            color: #cccccc;
+        }
+        
+        /* Logo Container */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-placeholder {
+            width: 90px;
+            height: 90px;
+            border-radius: 8px;
+            background-color: #1a1a1a;
+            border: 2px solid #333333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+        
+        /* Tabs Navigation */
+        .tabs-container {
+            margin-bottom: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            padding: 5px;
+            border: 1px solid #333333;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            color: #999999;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #FFD100, #FFAA00);
+            color: #000000;
+            box-shadow: 0 2px 8px rgba(255, 209, 0, 0.2);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Calculator Card */
+        .calculator-card {
+            background-color: #0a0a0a;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid #333333;
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #FFD100;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #FFD100;
+        }
+        
+        /* Conversion Calculator Styles */
+        .conversion-field {
+            margin-bottom: 25px;
+        }
+        
+        .field-label {
+            font-weight: 600;
+            font-size: 15px;
+            color: #cccccc;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .input-group {
+            display: flex;
+            border: 2px solid #444444;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            background-color: #000000;
+        }
+        
+        .input-group:focus-within {
+            border-color: #FFD100;
+            box-shadow: 0 0 0 2px rgba(255, 209, 0, 0.2);
+        }
+        
+        .amount-input {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            outline: none;
+            font-size: 20px;
+            font-weight: 600;
+            text-align: left;
+            direction: ltr;
+            background-color: transparent;
+            color: #ffffff;
+        }
+        
+        .amount-input::placeholder {
+            color: #666666;
+        }
+        
+        .currency-select {
+            padding: 0 15px;
+            border: none;
+            border-right: 2px solid #444444;
+            background-color: #1a1a1a;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            cursor: pointer;
+            min-width: 140px;
+            text-align: center;
+        }
+        
+        /* Swap Button */
+        .swap-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .swap-button {
+            background: linear-gradient(135deg, #FFD100, #FFAA00);
+            color: #000000;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 220px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .swap-button:hover {
+            background: linear-gradient(135deg, #FFAA00, #FFD100);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 209, 0, 0.3);
+        }
+        
+        .swap-button i {
+            margin-left: 10px;
+            font-size: 18px;
+        }
+        
+        /* Change Calculator Styles */
+        .change-input-section {
+            margin-bottom: 20px;
+        }
+        
+        .change-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .change-input-wrapper {
+            flex: 1;
+        }
+        
+        .change-input-wrapper label {
+            display: block;
+            margin-bottom: 5px;
+            color: #cccccc;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .change-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #444444;
+            border-radius: 8px;
+            background-color: #000000;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: left;
+            direction: ltr;
+        }
+        
+        .change-input:focus {
+            outline: none;
+            border-color: #FFD100;
+        }
+        
+        .change-input::placeholder {
+            color: #666666;
+        }
+        
+        .change-currency-label {
+            display: inline-block;
+            background-color: #1a1a1a;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #FFD100;
+            margin-top: 3px;
+        }
+        
+        /* Results Section */
+        .results-section {
+            margin-top: 30px;
+        }
+        
+        .results-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #FFD100;
+            margin-bottom: 20px;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333333;
+        }
+        
+        .change-result {
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-right: 4px solid #FFD100;
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .change-amount {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .change-details {
+            color: #cccccc;
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .change-notes {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #333333;
+        }
+        
+        .note-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        
+        .note-item:last-child {
+            border-bottom: none;
+        }
+        
+        .note-value {
+            color: #FFD100;
+            font-weight: 600;
+        }
+        
+        .note-count {
+            color: #ffffff;
+            font-weight: 600;
+        }
+        
+        /* Conversion Info */
+        .conversion-info {
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 25px;
+            border-right: 4px solid #FFD100;
+            text-align: center;
+        }
+        
+        .conversion-info p {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .conversion-rate {
+            color: #FFD100;
+            font-weight: 700;
+        }
+        
+        /* Status Messages */
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+        
+        .status-error {
+            background-color: rgba(220, 53, 69, 0.2);
+            border: 1px solid #dc3545;
+            color: #dc3545;
+        }
+        
+        .status-success {
+            background-color: rgba(40, 167, 69, 0.2);
+            border: 1px solid #28a745;
+            color: #28a745;
+        }
+        
+        /* Counter Tab Styles */
+        .counter-total-display {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 2px solid #FFD100;
+            box-shadow: 0 4px 15px rgba(255, 209, 0, 0.1);
+        }
+        
+        .counter-total-amount {
+            font-size: 32px;
+            font-weight: 800;
+            color: #FFD100;
+            margin-bottom: 10px;
+        }
+        
+        .counter-total-converted {
+            font-size: 20px;
+            color: #cccccc;
+            font-weight: 600;
+        }
+        
+        .counter-columns-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        @media (max-width: 768px) {
+            .counter-columns-container {
+                flex-direction: column;
+            }
+        }
+        
+        .counter-column {
+            flex: 1;
+            background-color: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #333333;
+        }
+        
+        .counter-column-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #FFD100;
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #444444;
+        }
+        
+        .denomination-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border: 2px solid #444444;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .denomination-button:hover {
+            background: linear-gradient(135deg, #333333, #222222);
+            border-color: #FFD100;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 209, 0, 0.2);
+        }
+        
+        .denomination-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 6px rgba(255, 209, 0, 0.2);
+        }
+        
+        .denomination-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .denomination-value {
+            font-size: 22px;
+            font-weight: 800;
+            color: #FFD100;
+            margin-bottom: 5px;
+        }
+        
+        .denomination-label {
+            font-size: 14px;
+            color: #cccccc;
+        }
+        
+        .denomination-counter {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .counter-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+            min-width: 50px;
+            text-align: center;
+        }
+        
+        .counter-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .counter-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(135deg, #FFD100, #FFAA00);
+            color: #000000;
+            font-size: 20px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .counter-btn:hover {
+            background: linear-gradient(135deg, #FFAA00, #FFD100);
+            transform: scale(1.1);
+        }
+        
+        .counter-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .counter-reset-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .counter-reset-button {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .counter-reset-button:hover {
+            background: linear-gradient(135deg, #c82333, #dc3545);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+        }
+        
+        .counter-reset-button:active {
+            transform: translateY(0);
+        }
+        
+        /* Keyboard Instructions */
+        .keyboard-instructions {
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid #333333;
+            text-align: center;
+        }
+        
+        .instructions-title {
+            color: #FFD100;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .instructions-title i {
+            color: #FFD100;
+        }
+        
+        .instructions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .instruction-item {
+            background-color: #0a0a0a;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #444444;
+            text-align: center;
+        }
+        
+        .key-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD100, #FFAA00);
+            color: #000000;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 10px;
+            min-width: 100px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .key-description {
+            color: #cccccc;
+            font-size: 14px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px 0;
+            color: #999999;
+            font-size: 14px;
+            border-top: 1px solid #333333;
+            margin-top: 20px;
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        .provider {
+            color: #FFD100;
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                max-width: 100%;
+                padding: 0 10px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .brand-info {
+                text-align: center;
+            }
+            
+            .brand-name {
+                justify-content: center;
+            }
+            
+            .calculator-card {
+                padding: 20px;
+            }
+            
+            .currency-select {
+                min-width: 130px;
+                font-size: 15px;
+            }
+            
+            .amount-input {
+                font-size: 18px;
+                padding: 14px;
+            }
+            
+            .logo-placeholder {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .instructions-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .keyboard-instructions {
+                padding: 15px;
+            }
+            
+            .change-input-group {
+                flex-direction: column;
+            }
+            
+            .counter-total-amount {
+                font-size: 26px;
+            }
+            
+            .counter-total-converted {
+                font-size: 18px;
+            }
+            
+            .denomination-button {
+                padding: 12px;
+            }
+            
+            .denomination-value {
+                font-size: 20px;
+            }
+            
+            .counter-value {
+                font-size: 24px;
+            }
+            
+            .counter-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .input-group {
+                flex-direction: column;
+                border: none;
+            }
+            
+            .currency-select {
+                border-right: none;
+                border-top: 2px solid #444444;
+                border-radius: 0 0 8px 8px;
+                padding: 12px;
+                min-width: 100%;
+            }
+            
+            .amount-input {
+                border: 2px solid #444444;
+                border-radius: 8px 8px 0 0;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .counter-total-amount {
+                font-size: 22px;
+            }
+            
+            .counter-total-converted {
+                font-size: 16px;
+            }
+        }
+        
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #444444;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #666666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="brand-info">
+                    <div class="brand-name">
+                        <i class="fas fa-calculator"></i>
+                        <h1>حاسبة الليرة السورية</h1>
+                    </div>
+                    <h2>تحويل بين الليرة القديمة والجديدة</h2>
+                </div>
+                
+                <div class="logo-container">
+                    <!-- اللوغو -->
+                    <div class="logo-placeholder">
+                        <img src="http://10.10.89.37/CC_Web_tool/wp-content/uploads/2015/04/cropped-logo.png" alt="MTN Logo" class="logo-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tabs Navigation -->
+        <div class="tabs-container">
+            <div class="tabs">
+                <div class="tab active" data-tab="conversion-calc">تحويل العملة</div>
+                <div class="tab" data-tab="change-calc">حاسبة الباقي</div>
+                <div class="tab" data-tab="counter-calc">حساب المجموع</div>
+            </div>
+        </div>
+        
+        <!-- Conversion Calculator Tab -->
+        <div id="conversion-calc" class="tab-content active">
+            <div class="calculator-card">
+                <div class="card-title">حاسبة تحويل العملة</div>
+                
+                <!-- الحقل العلوي -->
+                <div class="conversion-field">
+                    <label class="field-label">المبلغ المدخل</label>
+                    <div class="input-group">
+                        <input type="text" id="amount-input" class="amount-input" placeholder="أدخل المبلغ">
+                        <select id="from-currency" class="currency-select">
+                            <option value="old">ليرة سورية قديمة</option>
+                            <option value="new">ليرة سورية جديدة</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- زر التبديل -->
+                <div class="swap-container">
+                    <button id="swap-button" class="swap-button">
+                        <i class="fas fa-exchange-alt"></i>
+                        تبديل العملات
+                    </button>
+                </div>
+                
+                <!-- الحقل السفلي -->
+                <div class="conversion-field">
+                    <label class="field-label">المبلغ المحول</label>
+                    <div class="input-group">
+                        <input type="text" id="result-input" class="amount-input" readonly>
+                        <select id="to-currency" class="currency-select">
+                            <option value="new">ليرة سورية جديدة</option>
+                            <option value="old">ليرة سورية قديمة</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- معلومات التحويل -->
+                <div class="conversion-info">
+                    <p>نسبة التحويل: <span class="conversion-rate">100 ليرة قديمة = 1 ليرة جديدة</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Change Calculator Tab -->
+        <div id="change-calc" class="tab-content">
+            <div class="calculator-card">
+                <div class="card-title">حاسبة الباقي</div>
+                
+                <!-- المبلغ المطلوب -->
+                <div class="change-input-section">
+                    <label class="field-label">المبلغ المطلوب</label>
+                    <div class="input-group">
+                        <input type="text" id="required-amount" class="amount-input" placeholder="أدخل المبلغ المطلوب">
+                        <select id="required-currency" class="currency-select">
+                            <option value="old">ليرة سورية قديمة</option>
+                            <option value="new">ليرة سورية جديدة</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- المبلغ المدفوع -->
+                <div class="change-input-section">
+                    <label class="field-label">المبلغ المدفوع</label>
+                    <div class="change-input-group">
+                        <div class="change-input-wrapper">
+                            <label for="paid-old">ليرة سورية قديمة</label>
+                            <input type="text" id="paid-old" class="change-input" placeholder="0">
+                            <div class="change-currency-label">ل.س قديمة</div>
+                        </div>
+                        <div class="change-input-wrapper">
+                            <label for="paid-new">ليرة سورية جديدة</label>
+                            <input type="text" id="paid-new" class="change-input" placeholder="0">
+                            <div class="change-currency-label">ل.س جديدة</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- رسائل الحالة -->
+                <div id="change-status" class="status-message"></div>
+                
+                <!-- نتائج الباقي -->
+                <div id="change-results" class="results-section" style="display: none;">
+                    <div class="results-title">أفضل طرق إرجاع الباقي</div>
+                    
+                    <!-- النتيجة الأولى -->
+                    <div class="change-result" id="result-1">
+                        <div class="change-amount" id="change-amount-1">0 ل.س</div>
+                        <div class="change-details" id="change-details-1">...</div>
+                        <div class="change-notes" id="change-notes-1"></div>
+                    </div>
+                    
+                    <!-- النتيجة الثانية -->
+                    <div class="change-result" id="result-2">
+                        <div class="change-amount" id="change-amount-2">0 ل.س</div>
+                        <div class="change-details" id="change-details-2">...</div>
+                        <div class="change-notes" id="change-notes-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Counter Tab -->
+        <div id="counter-calc" class="tab-content">
+            <div class="calculator-card">
+                <div class="card-title">حساب المجموع</div>
+                
+                <!-- إجمالي المبلغ -->
+                <div class="counter-total-display">
+                    <div class="counter-total-amount" id="counter-total-old">0 ليرة سورية قديمة</div>
+                    <div class="counter-total-converted" id="counter-total-new">(0 ليرة سورية جديدة)</div>
+                </div>
+                
+                <!-- الأعمدة -->
+                <div class="counter-columns-container">
+                    <!-- العمود الأول: العملة القديمة -->
+                    <div class="counter-column">
+                        <div class="counter-column-title">العملة القديمة</div>
+                        <div id="old-denominations-container">
+                            <!-- سيتم إنشاء أزرار العملة القديمة بواسطة JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- العمود الثاني: العملة الجديدة -->
+                    <div class="counter-column">
+                        <div class="counter-column-title">العملة الجديدة</div>
+                        <div id="new-denominations-container">
+                            <!-- سيتم إنشاء أزرار العملة الجديدة بواسطة JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- زر إعادة التعيين -->
+                <div class="counter-reset-container">
+                    <button id="counter-reset-button" class="counter-reset-button">
+                        <i class="fas fa-redo-alt"></i>
+                        إعادة التعيين
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- تعليمات الاختصارات -->
+        <div class="keyboard-instructions">
+            <div class="instructions-title">
+                <i class="fas fa-keyboard"></i>
+                اختصارات لوحة المفاتيح
+            </div>
+            <div class="instructions-grid">
+                <div class="instruction-item">
+                    <div class="key-button">Space</div>
+                    <div class="key-description">تبديل العملات</div>
+                </div>
+                <div class="instruction-item">
+                    <div class="key-button">Escape</div>
+                    <div class="key-description">مسح الحقول</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>أداة تحويل العملة السورية</p>
+            <p class="provider">provided by : CC - UAT & Training</p>
+            <p>MTN سوريا - حاسبة الليرة السورية</p>
+        </div>
+    </div>
+
+    <script>
+        // الحصول على العناصر من الصفحة
+        const amountInput = document.getElementById('amount-input');
+        const resultInput = document.getElementById('result-input');
+        const fromCurrency = document.getElementById('from-currency');
+        const toCurrency = document.getElementById('to-currency');
+        const swapButton = document.getElementById('swap-button');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        // عناصر حاسبة الباقي
+        const requiredAmount = document.getElementById('required-amount');
+        const requiredCurrency = document.getElementById('required-currency');
+        const paidOld = document.getElementById('paid-old');
+        const paidNew = document.getElementById('paid-new');
+        const changeResults = document.getElementById('change-results');
+        const changeStatus = document.getElementById('change-status');
+        
+        // عناصر حساب المجموع
+        const oldDenominationsContainer = document.getElementById('old-denominations-container');
+        const newDenominationsContainer = document.getElementById('new-denominations-container');
+        const counterTotalOld = document.getElementById('counter-total-old');
+        const counterTotalNew = document.getElementById('counter-total-new');
+        const counterResetButton = document.getElementById('counter-reset-button');
+        
+        // سعر التحويل الثابت
+        const OLD_TO_NEW_RATE = 0.01;  // 100 قديمة = 1 جديدة
+        const NEW_TO_OLD_RATE = 100;   // 1 جديدة = 100 قديمة
+        
+        // فئات العملات المتاحة - محدثة كما طلبت
+        const OLD_DENOMINATIONS = [5000, 2000, 1000, 500];
+        const NEW_DENOMINATIONS = [500, 200, 100, 50, 25, 10];
+        
+        // متغيرات حساب المجموع
+        let oldCounts = {};
+        let newCounts = {};
+        let totalOldAmount = 0;
+        
+        // متغير لتنظيم تحديثات الحاسبة
+        let calculationTimeout;
+        // متغير لتتبع آخر حالة
+        let lastStatus = 'none'; // 'none', 'error', 'success', 'info'
+        
+        // دالة لإزالة الفواصل من الأرقام
+        function cleanNumber(str) {
+            return str.replace(/,/g, '');
+        }
+        
+        // دالة لتنسيق الأرقام بفواصل كل 3 أرقام
+        function formatNumber(numStr) {
+            // إزالة أي فواصل موجودة
+            let cleaned = cleanNumber(numStr);
+            
+            // إذا كانت القيمة فارغة، إرجاع فارغة
+            if (cleaned === '') return '';
+            
+            // التحقق إذا كان هناك فاصلة عشرية
+            let parts = cleaned.split('.');
+            let integerPart = parts[0];
+            let decimalPart = parts.length > 1 ? '.' + parts[1] : '';
+            
+            // إضافة فواصل للجزء الصحيح كل 3 أرقام
+            integerPart = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            
+            return integerPart + decimalPart;
+        }
+        
+        // دالة للتحقق من صحة الإدخال
+        function validateInput(value) {
+            // السماح بالأرقام والنقطة فقط
+            let cleaned = value.replace(/[^0-9.]/g, '');
+            
+            // السماح بنقطة واحدة فقط
+            let dotCount = (cleaned.match(/\./g) || []).length;
+            if (dotCount > 1) {
+                // إذا كان هناك أكثر من نقطة، نأخذ الجزء قبل النقطة الثانية
+                let parts = cleaned.split('.');
+                cleaned = parts[0] + '.' + parts.slice(1).join('');
+            }
+            
+            return cleaned;
+        }
+        
+        // دالة لإجراء التحويل
+        function convertCurrency() {
+            try {
+                // تنظيف القيمة المدخلة
+                let amountStr = cleanNumber(amountInput.value);
+                let amount = parseFloat(amountStr);
+                
+                // إذا كان الإدخال غير صالح
+                if (isNaN(amount)) {
+                    amount = 0;
+                    resultInput.value = '0';
+                    return;
+                }
+                
+                // الحصول على العملات المحددة
+                let from = fromCurrency.value;
+                let to = toCurrency.value;
+                
+                let result = 0;
+                
+                // إذا كانت العملتان متشابهتين
+                if (from === to) {
+                    result = amount;
+                }
+                // التحويل من قديمة إلى جديدة
+                else if (from === 'old' && to === 'new') {
+                    result = amount * OLD_TO_NEW_RATE;
+                }
+                // التحويل من جديدة إلى قديمة
+                else if (from === 'new' && to === 'old') {
+                    result = amount * NEW_TO_OLD_RATE;
+                }
+                
+                // تنسيق النتيجة
+                let resultStr = result.toString();
+                if (resultStr.includes('.') && resultStr.split('.')[1].length > 2) {
+                    resultStr = result.toFixed(2);
+                }
+                
+                // تحديث الحقل الناتج مع التنسيق
+                resultInput.value = formatNumber(resultStr);
+            } catch (error) {
+                console.error('خطأ في التحويل:', error);
+                resultInput.value = '0';
+            }
+        }
+        
+        // دالة لتبديل العملات
+        function swapCurrencies() {
+            // حفظ القيم الحالية
+            let tempFrom = fromCurrency.value;
+            let tempTo = toCurrency.value;
+            
+            // تبديل العملات
+            fromCurrency.value = tempTo;
+            toCurrency.value = tempFrom;
+            
+            // تبديل القيم المدخلة (مع الحفاظ على التنسيق)
+            let amountValue = amountInput.value;
+            let resultValue = resultInput.value;
+            
+            amountInput.value = resultValue;
+            
+            // إعادة التحويل
+            convertCurrency();
+        }
+        
+        // دالة لتبديل التبويبات
+        function switchTab(tabId) {
+            // إخفاء جميع المحتويات
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // إزالة النشاط من جميع الألسنة
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // إظهار المحتوى المحدد
+            document.getElementById(tabId).classList.add('active');
+            
+            // تفعيل اللسان المحدد
+            document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+            
+            // إذا كان التبويب هو حاسبة الباقي، نقوم بحساب النتائج مباشرة
+            if (tabId === 'change-calc') {
+                calculateChange();
+            }
+        }
+        
+        // دالة لحساب الباقي
+        function calculateChange() {
+            try {
+                // الحصول على القيم المدخلة
+                let requiredStr = cleanNumber(requiredAmount.value);
+                let required = parseFloat(requiredStr) || 0;
+                let requiredCurr = requiredCurrency.value;
+                
+                let paidOldStr = cleanNumber(paidOld.value);
+                let paidOldAmount = parseFloat(paidOldStr) || 0;
+                
+                let paidNewStr = cleanNumber(paidNew.value);
+                let paidNewAmount = parseFloat(paidNewStr) || 0;
+                
+                // إذا كانت جميع الحقول فارغة، نعرض رسالة
+                if (required === 0 && paidOldAmount === 0 && paidNewAmount === 0) {
+                    showStatusMessage('أدخل المبلغ المطلوب والمبلغ المدفوع لعرض النتائج', 'info');
+                    changeResults.style.display = 'none';
+                    lastStatus = 'info';
+                    return;
+                }
+                
+                // التحقق من أن المبلغ المطلوب أكبر من الصفر
+                if (required === 0) {
+                    showStatusMessage('يرجى إدخال المبلغ المطلوب', 'info');
+                    changeResults.style.display = 'none';
+                    lastStatus = 'info';
+                    return;
+                }
+                
+                // تحويل كل شيء إلى العملة القديمة لحساب موحد
+                let requiredInOld = required;
+                if (requiredCurr === 'new') {
+                    requiredInOld = required * NEW_TO_OLD_RATE;
+                }
+                
+                let totalPaidInOld = paidOldAmount + (paidNewAmount * NEW_TO_OLD_RATE);
+                
+                // حساب الباقي
+                let changeInOld = totalPaidInOld - requiredInOld;
+                
+                // إذا كان الدفع أقل من المطلوب
+                if (changeInOld < 0) {
+                    let missingAmount = Math.abs(changeInOld);
+                    let missingInNew = missingAmount * OLD_TO_NEW_RATE;
+                    showStatusMessage(`المبلغ المدفوع أقل من المطلوب بمقدار ${formatNumber(missingAmount.toFixed(0))} ل.س قديمة (${formatNumber(missingInNew.toFixed(2))} ل.س جديدة)`, 'error');
+                    changeResults.style.display = 'none';
+                    lastStatus = 'error';
+                    return;
+                }
+                
+                // إذا كان الباقي صفراً
+                if (changeInOld === 0) {
+                    // إخفاء رسالة الخطأ إذا كانت موجودة مسبقاً
+                    if (lastStatus === 'error') {
+                        hideStatusMessage();
+                    }
+                    showStatusMessage('المبلغ المدفوع يساوي المطلوب بالضبط، لا يوجد باقٍ', 'success');
+                    changeResults.style.display = 'none';
+                    lastStatus = 'success';
+                    return;
+                }
+                
+                // إذا وصلنا إلى هنا، فهذا يعني أن هناك باقي إيجابي
+                // إخفاء رسالة الخطأ إذا كانت موجودة مسبقاً
+                if (lastStatus === 'error' || lastStatus === 'success' || lastStatus === 'info') {
+                    hideStatusMessage();
+                }
+                
+                // حساب أفضل طرق إرجاع الباقي
+                calculateBestChangeOptions(changeInOld);
+                
+                // إظهار النتائج
+                changeResults.style.display = 'block';
+                lastStatus = 'results';
+                
+            } catch (error) {
+                console.error('خطأ في حساب الباقي:', error);
+                showStatusMessage('حدث خطأ في الحساب', 'error');
+                changeResults.style.display = 'none';
+                lastStatus = 'error';
+            }
+        }
+        
+        // دالة لعرض رسائل الحالة
+        function showStatusMessage(message, type) {
+            changeStatus.textContent = message;
+            changeStatus.className = 'status-message';
+            
+            if (type === 'error') {
+                changeStatus.classList.add('status-error');
+                changeStatus.style.display = 'block';
+            } else if (type === 'success') {
+                changeStatus.classList.add('status-success');
+                changeStatus.style.display = 'block';
+            } else if (type === 'info') {
+                changeStatus.style.display = 'block';
+                changeStatus.style.backgroundColor = 'rgba(255, 209, 0, 0.1)';
+                changeStatus.style.borderColor = '#FFD100';
+                changeStatus.style.color = '#FFD100';
+            }
+        }
+        
+        // دالة لإخفاء رسالة الحالة
+        function hideStatusMessage() {
+            changeStatus.style.display = 'none';
+            changeStatus.textContent = '';
+            changeStatus.className = 'status-message';
+        }
+        
+        // دالة لحساب أفضل خيارات الباقي
+        function calculateBestChangeOptions(changeInOld) {
+            // الخيار 1: إرجاع الباقي بالعملة القديمة فقط
+            let option1 = calculateDenominations(changeInOld, OLD_DENOMINATIONS);
+            
+            // الخيار 2: إرجاع الباقي بمزيج من العملتين
+            let option2 = calculateMixedDenominations(changeInOld);
+            
+            // عرض النتائج
+            displayResult(1, changeInOld, option1, 'قديمة فقط');
+            displayResult(2, changeInOld, option2, 'مختلط');
+        }
+        
+        // دالة لحساب الفئات لعملة واحدة
+        function calculateDenominations(amount, denominations) {
+            let remaining = Math.round(amount);
+            let result = [];
+            
+            // ترتيب الفئات من الأكبر إلى الأصغر
+            let sortedDenominations = [...denominations].sort((a, b) => b - a);
+            
+            for (let denom of sortedDenominations) {
+                if (remaining >= denom) {
+                    let count = Math.floor(remaining / denom);
+                    if (count > 0) {
+                        result.push({ value: denom, count: count });
+                        remaining -= count * denom;
+                    }
+                }
+            }
+            
+            // إذا بقي باقي ولم نجد فئات مناسبة
+            if (remaining > 0) {
+                // نبحث عن أصغر فئة متاحة
+                let smallestDenom = sortedDenominations[sortedDenominations.length - 1];
+                if (smallestDenom) {
+                    let count = Math.ceil(remaining / smallestDenom);
+                    if (count > 0) {
+                        result.push({ value: smallestDenom, count: count });
+                    }
+                }
+            }
+            
+            return result;
+        }
+        
+        // دالة لحساب الفئات المختلطة
+        function calculateMixedDenominations(amountInOld) {
+            let remaining = Math.round(amountInOld);
+            let result = [];
+            
+            // ترتيب الفئات الجديدة من الأكبر إلى الأصغر
+            let sortedNewDenominations = [...NEW_DENOMINATIONS].sort((a, b) => b - a);
+            
+            // أولاً: استخدام العملة الجديدة حيثما أمكن
+            for (let newDenom of sortedNewDenominations) {
+                let oldEquivalent = newDenom * NEW_TO_OLD_RATE;
+                
+                if (remaining >= oldEquivalent) {
+                    let count = Math.floor(remaining / oldEquivalent);
+                    if (count > 0) {
+                        result.push({ 
+                            value: newDenom, 
+                            count: count,
+                            isNew: true
+                        });
+                        remaining -= count * oldEquivalent;
+                    }
+                }
+            }
+            
+            // ثم استخدام العملة القديمة للباقي
+            let sortedOldDenominations = [...OLD_DENOMINATIONS].sort((a, b) => b - a);
+            for (let oldDenom of sortedOldDenominations) {
+                if (remaining >= oldDenom) {
+                    let count = Math.floor(remaining / oldDenom);
+                    if (count > 0) {
+                        result.push({ 
+                            value: oldDenom, 
+                            count: count,
+                            isNew: false
+                        });
+                        remaining -= count * oldDenom;
+                    }
+                }
+            }
+            
+            // إذا بقي باقي ولم نجد فئات مناسبة
+            if (remaining > 0) {
+                // نبحث عن أصغر فئة قديمة متاحة
+                let smallestOldDenom = sortedOldDenominations[sortedOldDenominations.length - 1];
+                if (smallestOldDenom) {
+                    let count = Math.ceil(remaining / smallestOldDenom);
+                    if (count > 0) {
+                        result.push({ 
+                            value: smallestOldDenom, 
+                            count: count,
+                            isNew: false
+                        });
+                    }
+                }
+            }
+            
+            return result;
+        }
+        
+        // دالة لعرض نتيجة الباقي
+        function displayResult(resultNum, totalChange, denominations, type) {
+            let changeInNew = totalChange * OLD_TO_NEW_RATE;
+            
+            // تحديث المبلغ الإجمالي
+            document.getElementById(`change-amount-${resultNum}`).textContent = 
+                `${formatNumber(totalChange.toFixed(0))} ل.س قديمة (${formatNumber(changeInNew.toFixed(2))} ل.س جديدة)`;
+            
+            // تحديث التفاصيل
+            document.getElementById(`change-details-${resultNum}`).textContent = 
+                `إرجاع الباقي كـ ${type}`;
+            
+            // تحديث تفاصيل الفئات
+            let notesHtml = '';
+            let totalNotes = 0;
+            let hasOld = false;
+            let hasNew = false;
+            
+            // ترتيب الفئات من الأكبر إلى الأصغر للعرض
+            denominations.sort((a, b) => b.value - a.value);
+            
+            denominations.forEach(item => {
+                if (item.count > 0) {
+                    totalNotes += item.count;
+                    let currencyType = item.isNew ? 'جديدة' : 'قديمة';
+                    let valueFormatted = formatNumber(item.value.toString());
+                    
+                    notesHtml += `
+                        <div class="note-item">
+                            <span class="note-value">${valueFormatted} ل.س ${currencyType}</span>
+                            <span class="note-count">${item.count} ×</span>
+                        </div>
+                    `;
+                    
+                    if (item.isNew) hasNew = true;
+                    else hasOld = true;
+                }
+            });
+            
+            // إضافة ملاحظة حول نوع العملات
+            let currencyNote = '';
+            if (hasOld && hasNew) {
+                currencyNote = `<div style="color: #FFD100; font-size: 13px; margin-top: 10px; text-align: center;">مزيج من العملة القديمة والجديدة (${totalNotes} قطعة)</div>`;
+            } else if (hasNew) {
+                currencyNote = `<div style="color: #FFD100; font-size: 13px; margin-top: 10px; text-align: center;">عملة جديدة فقط (${totalNotes} قطعة)</div>`;
+            } else {
+                currencyNote = `<div style="color: #FFD100; font-size: 13px; margin-top: 10px; text-align: center;">عملة قديمة فقط (${totalNotes} قطعة)</div>`;
+            }
+            
+            document.getElementById(`change-notes-${resultNum}`).innerHTML = notesHtml + currencyNote;
+            
+            // إعادة عرض النتيجة الثانية إذا كانت مخفية مسبقاً
+            document.getElementById('result-2').style.display = 'block';
+        }
+        
+        // دالة لإعادة حساب الباقي مع تأخير (للاستجابة السريعة)
+        function scheduleCalculation() {
+            // إلغاء الوقت السابق إذا كان موجوداً
+            if (calculationTimeout) {
+                clearTimeout(calculationTimeout);
+            }
+            
+            // إعادة الحساب بعد 300 مللي ثانية
+            calculationTimeout = setTimeout(calculateChange, 300);
+        }
+        
+        // ====================== دوال حساب المجموع ======================
+        
+        // دالة لتهيئة حساب المجموع
+        function initCounter() {
+            // تهيئة العدادات
+            OLD_DENOMINATIONS.forEach(denom => {
+                oldCounts[denom] = 0;
+            });
+            
+            NEW_DENOMINATIONS.forEach(denom => {
+                newCounts[denom] = 0;
+            });
+            
+            // إنشاء أزرار العملة القديمة
+            createDenominationButtons('old', OLD_DENOMINATIONS, oldDenominationsContainer);
+            
+            // إنشاء أزرار العملة الجديدة
+            createDenominationButtons('new', NEW_DENOMINATIONS, newDenominationsContainer);
+            
+            // تحديث المجموع
+            updateCounterTotal();
+        }
+        
+        // دالة لإنشاء أزرار الفئات
+        function createDenominationButtons(type, denominations, container) {
+            container.innerHTML = '';
+            
+            denominations.forEach(denom => {
+                // إنصراف الفئة
+                const button = document.createElement('div');
+                button.className = 'denomination-button';
+                button.dataset.denomination = denom;
+                button.dataset.type = type;
+                
+                // معلومات الفئة
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'denomination-info';
+                
+                const valueSpan = document.createElement('span');
+                valueSpan.className = 'denomination-value';
+                valueSpan.textContent = formatNumber(denom.toString()) + ' ل.س';
+                
+                const labelSpan = document.createElement('span');
+                labelSpan.className = 'denomination-label';
+                labelSpan.textContent = type === 'old' ? 'ليرة قديمة' : 'ليرة جديدة';
+                
+                infoDiv.appendChild(valueSpan);
+                infoDiv.appendChild(labelSpan);
+                
+                // عداد الفئة
+                const counterDiv = document.createElement('div');
+                counterDiv.className = 'denomination-counter';
+                
+                const counterValue = document.createElement('div');
+                counterValue.className = 'counter-value';
+                counterValue.id = `${type}-counter-${denom}`;
+                counterValue.textContent = '0';
+                
+                const controlsDiv = document.createElement('div');
+                controlsDiv.className = 'counter-controls';
+                
+                // زر الزيادة
+                const increaseBtn = document.createElement('button');
+                increaseBtn.className = 'counter-btn';
+                increaseBtn.innerHTML = '+';
+                increaseBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    updateCounter(type, denom, 1);
+                };
+                
+                // زر النقصان
+                const decreaseBtn = document.createElement('button');
+                decreaseBtn.className = 'counter-btn';
+                decreaseBtn.innerHTML = '-';
+                decreaseBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    updateCounter(type, denom, -1);
+                };
+                
+                controlsDiv.appendChild(increaseBtn);
+                controlsDiv.appendChild(decreaseBtn);
+                
+                counterDiv.appendChild(counterValue);
+                counterDiv.appendChild(controlsDiv);
+                
+                button.appendChild(infoDiv);
+                button.appendChild(counterDiv);
+                
+                // حدث النقر على الزر
+                button.onclick = () => {
+                    updateCounter(type, denom, 1);
+                };
+                
+                container.appendChild(button);
+            });
+        }
+        
+        // دالة لتحديث عداد الفئة
+        function updateCounter(type, denomination, change) {
+            let currentCount = type === 'old' ? oldCounts[denomination] : newCounts[denomination];
+            let newCount = currentCount + change;
+            
+            // التأكد من أن العداد لا يقل عن الصفر
+            if (newCount < 0) return;
+            
+            // تحديث العداد
+            if (type === 'old') {
+                oldCounts[denomination] = newCount;
+            } else {
+                newCounts[denomination] = newCount;
+            }
+            
+            // تحديث عرض العداد
+            document.getElementById(`${type}-counter-${denomination}`).textContent = newCount;
+            
+            // تحديث المجموع
+            updateCounterTotal();
+        }
+        
+        // دالة لتحديث المجموع الإجمالي
+        function updateCounterTotal() {
+            totalOldAmount = 0;
+            
+            // حساب مجموع العملة القديمة
+            OLD_DENOMINATIONS.forEach(denom => {
+                totalOldAmount += oldCounts[denom] * denom;
+            });
+            
+            // حساب مجموع العملة الجديدة وتحويلها إلى قديمة
+            NEW_DENOMINATIONS.forEach(denom => {
+                totalOldAmount += newCounts[denom] * denom * NEW_TO_OLD_RATE;
+            });
+            
+            // حساب المبلغ بالعملة الجديدة
+            const totalNewAmount = totalOldAmount * OLD_TO_NEW_RATE;
+            
+            // تحديث العرض
+            counterTotalOld.textContent = formatNumber(Math.round(totalOldAmount).toString()) + ' ليرة سورية قديمة';
+            counterTotalNew.textContent = `(${formatNumber(totalNewAmount.toFixed(2))} ليرة سورية جديدة)`;
+        }
+        
+        // دالة لإعادة تعيين العدادات
+        function resetCounter() {
+            // إعادة العدادات إلى الصفر
+            OLD_DENOMINATIONS.forEach(denom => {
+                oldCounts[denom] = 0;
+                document.getElementById(`old-counter-${denom}`).textContent = '0';
+            });
+            
+            NEW_DENOMINATIONS.forEach(denom => {
+                newCounts[denom] = 0;
+                document.getElementById(`new-counter-${denom}`).textContent = '0';
+            });
+            
+            // تحديث المجموع
+            updateCounterTotal();
+        }
+        
+        // ====================== نهاية دوال حساب المجموع ======================
+        
+        // التحكم في إدخال الأرقام
+        amountInput.addEventListener('input', function(e) {
+            // الحصول على القيمة الأصلية
+            let originalValue = e.target.value;
+            
+            // تنظيف الإدخال
+            let cleanedValue = validateInput(originalValue);
+            
+            // تحديث الحقل بالقيمة المنظفة
+            if (cleanedValue !== originalValue) {
+                e.target.value = cleanedValue;
+            }
+            
+            // تنسيق الرقم مع الفواصل
+            if (cleanedValue !== '') {
+                let formattedValue = formatNumber(cleanedValue);
+                e.target.value = formattedValue;
+                
+                // وضع المؤشر في نهاية النص
+                setTimeout(() => {
+                    e.target.selectionStart = e.target.selectionEnd = e.target.value.length;
+                }, 0);
+            }
+            
+            // إجراء التحويل
+            convertCurrency();
+        });
+        
+        // إضافة مستمعي الأحداث لحقول حاسبة الباقي (Live Update)
+        [requiredAmount, paidOld, paidNew].forEach(input => {
+            input.addEventListener('input', function(e) {
+                // الحصول على القيمة الأصلية
+                let originalValue = e.target.value;
+                
+                // تنظيف الإدخال
+                let cleanedValue = validateInput(originalValue);
+                
+                // تحديث الحقل بالقيمة المنظفة
+                if (cleanedValue !== originalValue) {
+                    e.target.value = cleanedValue;
+                }
+                
+                // تنسيق الرقم مع الفواصل
+                if (cleanedValue !== '') {
+                    let formattedValue = formatNumber(cleanedValue);
+                    e.target.value = formattedValue;
+                    
+                    // وضع المؤشر في نهاية النص
+                    setTimeout(() => {
+                        e.target.selectionStart = e.target.selectionEnd = e.target.value.length;
+                    }, 0);
+                }
+                
+                // جدولة إعادة الحساب
+                scheduleCalculation();
+            });
+        });
+        
+        // تحديث الباقي عند تغيير العملة المطلوبة
+        requiredCurrency.addEventListener('change', scheduleCalculation);
+        
+        // السماح بالإدخال في الحقل الناتج للتحويل العكسي
+        resultInput.addEventListener('focus', function() {
+            this.removeAttribute('readonly');
+        });
+        
+        resultInput.addEventListener('blur', function() {
+            this.setAttribute('readonly', true);
+        });
+        
+        resultInput.addEventListener('input', function(e) {
+            // تنظيف الإدخال
+            let cleanedValue = validateInput(e.target.value);
+            
+            // تنسيق الرقم
+            if (cleanedValue !== '') {
+                let formattedValue = formatNumber(cleanedValue);
+                e.target.value = formattedValue;
+            }
+            
+            // التحويل العكسي
+            let tempFrom = fromCurrency.value;
+            let tempTo = toCurrency.value;
+            
+            // تبديل مؤقت للعملات
+            fromCurrency.value = tempTo;
+            toCurrency.value = tempFrom;
+            
+            // تحديث القيمة المدخلة
+            let resultVal = parseFloat(cleanNumber(e.target.value)) || 0;
+            amountInput.value = formatNumber(resultVal.toString());
+            
+            // إعادة العملات إلى وضعها الأصلي
+            fromCurrency.value = tempFrom;
+            toCurrency.value = tempTo;
+            
+            // إعادة التحويل
+            convertCurrency();
+        });
+        
+        // إضافة مستمعي الأحداث للعملات
+        fromCurrency.addEventListener('change', convertCurrency);
+        toCurrency.addEventListener('change', convertCurrency);
+        swapButton.addEventListener('click', swapCurrencies);
+        
+        // إضافة مستمعي الأحداث للتبويبات
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                switchTab(tabId);
+            });
+        });
+        
+        // إضافة مستمع حدث لزر إعادة تعيين حساب المجموع
+        counterResetButton.addEventListener('click', resetCounter);
+        
+        // عند تحميل الصفحة
+        window.addEventListener('load', function() {
+            // التركيز على حقل الإدخال
+            amountInput.focus();
+            
+            // إجراء التحويل الأولي
+            convertCurrency();
+            
+            // تعيين القيم الافتراضية لحاسبة الباقي
+            requiredAmount.value = formatNumber('1000');
+            paidOld.value = formatNumber('1500');
+            
+            // حساب الباقي بشكل أولي
+            scheduleCalculation();
+            
+            // تهيئة حساب المجموع
+            initCounter();
+        });
+        
+        // اختصارات لوحة المفاتيح
+        document.addEventListener('keydown', function(e) {
+            // زر المسافة لتبديل العملات (فقط في تبويب التحويل)
+            if (e.code === 'Space' && document.activeElement !== amountInput && document.activeElement !== resultInput) {
+                e.preventDefault();
+                
+                // التحقق من التبويب النشط
+                const activeTab = document.querySelector('.tab.active').getAttribute('data-tab');
+                if (activeTab === 'conversion-calc') {
+                    swapCurrencies();
+                    
+                    // إضافة تأثير مرئي عند استخدام الاختصار
+                    const spaceInstruction = document.querySelector('.key-button');
+                    spaceInstruction.style.transform = 'scale(0.95)';
+                    spaceInstruction.style.background = 'linear-gradient(135deg, #FFAA00, #FFD100)';
+                    
+                    setTimeout(() => {
+                        spaceInstruction.style.transform = 'scale(1)';
+                        spaceInstruction.style.background = 'linear-gradient(135deg, #FFD100, #FFAA00)';
+                    }, 200);
+                }
+            }
+            
+            // زر Escape لمسح الحقول
+            if (e.code === 'Escape') {
+                // التحقق من التبويب النشط
+                const activeTab = document.querySelector('.tab.active').getAttribute('data-tab');
+                
+                if (activeTab === 'conversion-calc') {
+                    amountInput.value = '';
+                    resultInput.value = '';
+                    amountInput.focus();
+                    convertCurrency();
+                } else if (activeTab === 'change-calc') {
+                    requiredAmount.value = '';
+                    paidOld.value = '';
+                    paidNew.value = '';
+                    requiredAmount.focus();
+                    scheduleCalculation();
+                } else if (activeTab === 'counter-calc') {
+                    resetCounter();
+                }
+                
+                // إضافة تأثير مرئي عند استخدام الاختصار
+                const escapeInstruction = document.querySelectorAll('.key-button')[1];
+                escapeInstruction.style.transform = 'scale(0.95)';
+                escapeInstruction.style.background = 'linear-gradient(135deg, #FFAA00, #FFD100)';
+                
+                setTimeout(() => {
+                    escapeInstruction.style.transform = 'scale(1)';
+                    escapeInstruction.style.background = 'linear-gradient(135deg, #FFD100, #FFAA00)';
+                }, 200);
+            }
+            
+            // Ctrl+1 للتبويب الأول، Ctrl+2 للتبويب الثاني، Ctrl+3 للتبويب الثالث
+            // if (e.ctrlKey) {
+            //     if (e.code === 'Digit1') {
+            //         e.preventDefault();
+            //         switchTab('conversion-calc');
+            //     } else if (e.code === 'Digit2') {
+            //         e.preventDefault();
+            //         switchTab('change-calc');
+            //     } else if (e.code === 'Digit3') {
+            //         e.preventDefault();
+            //         switchTab('counter-calc');
+            //     }
+            // }
+        });
+    </script>
+</body>
+</html>
